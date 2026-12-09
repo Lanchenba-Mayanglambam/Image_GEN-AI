@@ -3,3 +3,5 @@ __pycache__/
 *.py[cod]
 .DS_Store
 .env
+vector_store.json
+.vector_store.sha256
