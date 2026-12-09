@@ -2,8 +2,12 @@ from load import read_pdf
 from embedding import build_vector_store
 from split import split_text
 
+def retrieve(question, store, k=3):
+    return store.similarity_search(question, k=k)
+
+
 def ask(store,question,l=3):
-    result = store.similarity_search(question,k=l)
+    result = retrieve(question, store, k=l)
     context = ""
     for document in result:
         context += document.page_content
